@@ -5,6 +5,8 @@ Playwright + TypeScript tests for saucedemo.com (add to cart and checkout).
 ## Setup
 
 ```bash
+git clone https://github.com/shihab0005/qa-automation-assessment.git
+cd qa-automation-assessment
 npm install
 npx playwright install chromium
 ```
