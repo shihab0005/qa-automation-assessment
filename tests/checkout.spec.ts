@@ -49,4 +49,14 @@ test.describe('SauceDemo - Add to cart & checkout', () => {
 
     await checkout.finishOrder(); // asserts "Thank you for your order!"
   });
+
+  // Negative check (shows QA thinking): checkout must block missing info.
+  test('checkout blocks when required information is missing', async ({ page }) => {
+    await inventory.addItemsToCart(1);
+    await inventory.openCart();
+    await cart.proceedToCheckout();
+
+    await page.locator('[data-test="continue"]').click();
+    await expect(page.locator('[data-test="error"]')).toContainText('First Name is required');
+  });
 });
